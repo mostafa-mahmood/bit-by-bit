@@ -118,7 +118,7 @@ For example:
 **So when interpreting any twos complement you give the MSB its value but in negative and add it to the rest of the digits values.**
 
 Example for how twos complement fixes the previous issues:
-![twos_complement_success](./assets/twos_complements_success.png)
+![twos_complement_success](./assets/twos_complements_success.png)  
 
 #### Signed & Unsigned Integers
 as we said all modern systems use the twos complement to represent negative values, so what happens when you define an integer as signed or unsigned:
@@ -156,3 +156,18 @@ func main() {
     //fmt.Println(a > c) // will error out as Go requires comparison between identical types
 }
 ```
+
+### Endianness
+**Endianness is about the order in which a multi-byte value gets stored in memory.**  
+*The name comes from a silly story about a place where people fight over silly things, one of which is how to crack an egg, if you crack it from the little end then you are little endian and if you crack it from the bigger end then you are big endian :D*  
+
+In the context of computer systems if a multi-byte value is ordered from its **least significant byte** first -> to its **most significant byte** then that **little endian** ordering,  
+if its ordered from its **most significant byte** first -> to its **least significant byte** then its **big endian** ordering.
+
+Example:  
+![endianness_big_small](./assets/endianness_little_big.png)
+
+This only applies to multi-byte values btw, so something like a string "john" for example, each character of that string is considered a value and is stored in consecutive addresses normally `"j" -> "o" -> "h" -> "n"`.
+
+Nearly all modern CPUs are little endian: x86, x86-64, and ARM in its default configuration (RISC-V too).  
+Big endian survives mainly in network protocols (so it's called "network byte order") and some older architectures (SPARC, classic PowerPC, s390x).
